@@ -1,0 +1,11 @@
+# Data Quality Notes – Mutual Fund NAV Data
+
+## Axis Large Cap NAV
+
+- AMFI Scheme Code: 120465
+- Date of anomalous record: 2013-04-07
+- Observed NAV: 0.00
+- Issue: NAV value is zero, which is invalid for analysis.
+- Surrounding NAV values: Approximately ₹11.91–₹12.02.
+- Action: Preserve the original raw record. Exclude or handle the invalid NAV during the data-cleaning stage.
+- Reason: Avoid modifying original source data and maintain data traceability.
