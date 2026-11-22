@@ -1,0 +1,281 @@
+READ-ONLY DATA QUALITY AUDIT
+Remaining seven original datasets
+===============================
+
+Dataset: 01_fund_master.csv
+---------------------------
+Rows: 40
+Columns: 15
+
+Column names and inferred types:
+- amfi_code: pandas=int64, missing=0
+- fund_house: pandas=object, missing=0
+- scheme_name: pandas=object, missing=0
+- category: pandas=object, missing=0
+- sub_category: pandas=object, missing=0
+- plan: pandas=object, missing=0
+- launch_date: pandas=object, missing=0
+- benchmark: pandas=object, missing=0
+- expense_ratio_pct: pandas=float64, missing=0
+- exit_load_pct: pandas=float64, missing=0
+- min_sip_amount: pandas=int64, missing=0
+- min_lumpsum_amount: pandas=int64, missing=0
+- fund_manager: pandas=object, missing=0
+- risk_category: pandas=object, missing=0
+- sebi_category_code: pandas=object, missing=0
+
+Duplicate complete rows: 0
+Potential business key: amfi_code
+Duplicate business-key rows: 0
+
+Date quality:
+- launch_date: invalid_or_missing=0, min=1996-09-11 00:00:00, max=2015-12-28 00:00:00
+
+Numeric quality:
+- amfi_code: non_null=40, negative=0, zero=0, min=100016, max=149324, IQR_outliers=17
+  Outlier examples: ['100016', '100025', '100033', '101206', '101207', '101208', '102885', '102886', '102887', '125497']
+- expense_ratio_pct: non_null=40, negative=0, zero=0, min=0.55, max=1.64, IQR_outliers=0
+- exit_load_pct: non_null=40, negative=0, zero=7, min=0.0, max=1.0, IQR_outliers=8
+  Outlier examples: ['0.0', '0.5']
+- min_sip_amount: non_null=40, negative=0, zero=0, min=500, max=500, IQR_outliers=0
+- min_lumpsum_amount: non_null=40, negative=0, zero=0, min=100, max=5000, IQR_outliers=4
+  Outlier examples: ['100', '5000']
+
+Potential outliers or suspicious values:
+- expense_ratio_pct: negative_or_missing values=0
+- exit_load_pct: negative_or_missing values=0
+- min_sip_amount: negative_or_missing values=0
+- min_lumpsum_amount: negative_or_missing values=0
+
+Recommended cleaning actions:
+- Preserve source precision and validate launch_date format.
+- Validate AMFI-code uniqueness.
+- Investigate null or negative numeric fields before loading.
+- Standardize text whitespace/casing only if needed.
+
+
+Dataset: 03_aum_by_fund_house.csv
+---------------------------------
+Rows: 90
+Columns: 5
+
+Column names and inferred types:
+- date: pandas=object, missing=0
+- fund_house: pandas=object, missing=0
+- aum_lakh_crore: pandas=float64, missing=0
+- aum_crore: pandas=int64, missing=0
+- num_schemes: pandas=int64, missing=0
+
+Duplicate complete rows: 0
+Potential business key: date, fund_house
+Duplicate business-key rows: 0
+
+Date quality:
+- date: invalid_or_missing=0, min=2022-03-31 00:00:00, max=2025-12-31 00:00:00
+
+Numeric quality:
+- aum_lakh_crore: non_null=90, negative=0, zero=0, min=1.05, max=12.5, IQR_outliers=5
+  Outlier examples: ['10.74', '10.8', '11.14', '12.5']
+- aum_crore: non_null=90, negative=0, zero=0, min=105000, max=1250000, IQR_outliers=5
+  Outlier examples: ['1074000', '1080000', '1114000', '1250000']
+- num_schemes: non_null=90, negative=0, zero=0, min=56, max=216, IQR_outliers=0
+
+Potential outliers or suspicious values:
+- aum_crore negative=0
+- aum_lakh_crore/aum_crore consistency mismatches=0
+
+Recommended cleaning actions:
+- Keep date and fund_house as the composite business key.
+- Verify the lakh-crore and crore unit relationship.
+- Investigate mismatches rather than recalculating source values.
+
+
+Dataset: 04_monthly_sip_inflows.csv
+-----------------------------------
+Rows: 48
+Columns: 6
+
+Column names and inferred types:
+- month: pandas=object, missing=0
+- sip_inflow_crore: pandas=int64, missing=0
+- active_sip_accounts_crore: pandas=float64, missing=0
+- new_sip_accounts_lakh: pandas=float64, missing=0
+- sip_aum_lakh_crore: pandas=float64, missing=0
+- yoy_growth_pct: pandas=float64, missing=12
+
+Duplicate complete rows: 0
+Potential business key: month
+Duplicate business-key rows: 0
+
+Date quality:
+- month: invalid_or_missing=0, min=2022-01-01 00:00:00, max=2025-12-01 00:00:00
+
+Numeric quality:
+- sip_inflow_crore: non_null=48, negative=0, zero=0, min=11438, max=31002, IQR_outliers=0
+- active_sip_accounts_crore: non_null=48, negative=0, zero=0, min=4.91, max=9.35, IQR_outliers=0
+- new_sip_accounts_lakh: non_null=48, negative=0, zero=0, min=7.5, max=46.0, IQR_outliers=2
+  Outlier examples: ['46.0', '7.5']
+- sip_aum_lakh_crore: non_null=48, negative=0, zero=0, min=4.8, max=15.9, IQR_outliers=0
+- yoy_growth_pct: non_null=36, negative=0, zero=0, min=15.8, max=53.05, IQR_outliers=0
+
+Potential outliers or suspicious values:
+- sip_inflow_crore negative=0
+- missing yoy_growth_pct=12
+
+Recommended cleaning actions:
+- Normalize month to YYYY-MM.
+- Ensure exactly one row per month.
+- Investigate missing yoy_growth_pct instead of filling zero.
+- Preserve all financial precision.
+
+
+Dataset: 05_category_inflows.csv
+--------------------------------
+Rows: 144
+Columns: 3
+
+Column names and inferred types:
+- month: pandas=object, missing=0
+- category: pandas=object, missing=0
+- net_inflow_crore: pandas=float64, missing=0
+
+Duplicate complete rows: 0
+Potential business key: month, category
+Duplicate business-key rows: 0
+
+Date quality:
+- month: invalid_or_missing=0, min=2024-04-01 00:00:00, max=2025-03-01 00:00:00
+
+Numeric quality:
+- net_inflow_crore: non_null=144, negative=0, zero=0, min=437.0, max=41952.0, IQR_outliers=12
+  Outlier examples: ['32374.0', '33892.0', '34643.0', '34933.0', '35308.0', '37537.0', '38681.0', '39091.0', '40486.0', '40506.0']
+
+Potential outliers or suspicious values:
+- negative net inflows=0 (may represent outflows)
+
+Recommended cleaning actions:
+- Normalize month to YYYY-MM.
+- Use month plus category as the business key.
+- Treat negative net inflows as possible outflows until confirmed.
+
+
+Dataset: 06_industry_folio_count.csv
+------------------------------------
+Rows: 21
+Columns: 6
+
+Column names and inferred types:
+- month: pandas=object, missing=0
+- total_folios_crore: pandas=float64, missing=0
+- equity_folios_crore: pandas=float64, missing=0
+- debt_folios_crore: pandas=float64, missing=0
+- hybrid_folios_crore: pandas=float64, missing=0
+- others_folios_crore: pandas=float64, missing=0
+
+Duplicate complete rows: 0
+Potential business key: month
+Duplicate business-key rows: 0
+
+Date quality:
+- month: invalid_or_missing=0, min=2022-01-01 00:00:00, max=2025-12-01 00:00:00
+
+Numeric quality:
+- total_folios_crore: non_null=21, negative=0, zero=0, min=13.26, max=26.12, IQR_outliers=0
+- equity_folios_crore: non_null=21, negative=0, zero=0, min=9.28, max=18.28, IQR_outliers=0
+- debt_folios_crore: non_null=21, negative=0, zero=0, min=1.86, max=3.66, IQR_outliers=0
+- hybrid_folios_crore: non_null=21, negative=0, zero=0, min=0.8, max=1.57, IQR_outliers=0
+- others_folios_crore: non_null=21, negative=0, zero=0, min=1.33, max=2.61, IQR_outliers=0
+
+Potential outliers or suspicious values:
+- folio component sum mismatch=3
+
+Recommended cleaning actions:
+- Normalize month to YYYY-MM.
+- Enforce one row per month.
+- Reconcile components against total folios.
+- Do not fill sparse months with zero without evidence.
+
+
+Dataset: 09_portfolio_holdings.csv
+----------------------------------
+Rows: 322
+Columns: 8
+
+Column names and inferred types:
+- amfi_code: pandas=int64, missing=0
+- stock_symbol: pandas=object, missing=0
+- stock_name: pandas=object, missing=0
+- sector: pandas=object, missing=0
+- weight_pct: pandas=float64, missing=0
+- market_value_cr: pandas=float64, missing=0
+- current_price_inr: pandas=float64, missing=0
+- portfolio_date: pandas=object, missing=0
+
+Duplicate complete rows: 0
+Potential business key: amfi_code, stock_symbol, portfolio_date
+Duplicate business-key rows: 0
+
+Date quality:
+- portfolio_date: invalid_or_missing=0, min=2025-12-31 00:00:00, max=2025-12-31 00:00:00
+
+Numeric quality:
+- amfi_code: non_null=322, negative=0, zero=0, min=100016, max=149324, IQR_outliers=138
+  Outlier examples: ['100016', '100033', '101206', '101207', '102885', '102886', '102887', '125497', '125498', '148567']
+- weight_pct: non_null=322, negative=0, zero=0, min=0.99, max=38.18, IQR_outliers=8
+  Outlier examples: ['25.9', '26.07', '28.25', '28.61', '28.95', '30.44', '35.07', '38.18']
+- market_value_cr: non_null=322, negative=0, zero=0, min=55.74, max=1999.5, IQR_outliers=0
+- current_price_inr: non_null=322, negative=0, zero=0, min=246.78, max=7942.96, IQR_outliers=0
+
+Potential outliers or suspicious values:
+- weight_pct negative=0, above 100=0
+- holding weight totals outside 95-105 pct=0
+- negative current_price_inr=0
+
+Recommended cleaning actions:
+- Normalize portfolio_date to YYYY-MM-DD.
+- Validate AMFI codes against the fund master.
+- Use AMFI code, stock symbol, and portfolio date as the likely key.
+- Investigate duplicate stocks and weight-total anomalies.
+- Do not clip weights or fill missing values without confirmation.
+
+
+Dataset: 10_benchmark_indices.csv
+---------------------------------
+Rows: 8050
+Columns: 3
+
+Column names and inferred types:
+- date: pandas=object, missing=0
+- index_name: pandas=object, missing=0
+- close_value: pandas=float64, missing=0
+
+Duplicate complete rows: 0
+Potential business key: date, index_name
+Duplicate business-key rows: 0
+
+Date quality:
+- date: invalid_or_missing=0, min=2022-01-03 00:00:00, max=2026-05-29 00:00:00
+
+Numeric quality:
+- close_value: non_null=8050, negative=0, zero=0, min=1444.13, max=79075.39, IQR_outliers=197
+  Outlier examples: ['62141.03', '62149.46', '62151.96', '62163.82', '62261.02', '62286.47', '62388.31', '62398.27', '62432.12', '62456.79']
+
+Potential outliers or suspicious values:
+- nonpositive close_value=0
+
+Recommended cleaning actions:
+- Normalize date to YYYY-MM-DD.
+- Use date plus index_name as the business key.
+- Investigate duplicate observations.
+- Reject or quarantine nonpositive close values; verify the unit.
+
+
+CONCISE SUMMARY
+===============
+- fund_master: Review launch dates, AMFI uniqueness, and null or negative numeric fields.
+- aum_by_fund_house: Keep date/fund-house keys and verify AUM unit consistency.
+- monthly_sip_inflows: Normalize month and investigate missing or unusual YoY values.
+- category_inflows: Normalize month and key by month/category; negative values may be valid.
+- industry_folio_count: Normalize month and reconcile component totals.
+- portfolio_holdings: Validate fund codes, stock keys, weights, prices, and dates.
+- benchmark_indices: Validate date/index keys and positive close values.

@@ -1,0 +1,259 @@
+Mutual Fund Analytics - SQL Query Results
+
+Query 1: Top 5 funds by scheme-level AUM
+PASS
+Columns: scheme_name, fund_house, category, plan, aum_crore
++-------------------------------------------------------+-------------------+-----------------+---------+-----------+
+| scheme_name                                           | fund_house        | category        | plan    | aum_crore |
++-------------------------------------------------------+-------------------+-----------------+---------+-----------+
+| Mirae Asset Emerging Bluechip Fund - Regular - Growth | Mirae Asset MF    | Large & Mid Cap | Regular | 49046     |
+| Kotak Emerging Equity Fund - Regular - Growth         | Kotak Mahindra MF | Mid Cap         | Regular | 47469     |
+| Nippon India Small Cap Fund - Regular - Growth        | Nippon India MF   | Small Cap       | Regular | 43630     |
+| DSP Top 100 Equity Fund - Regular - Growth            | DSP Mutual Fund   | Large Cap       | Regular | 41828     |
+| UTI Mid Cap Fund - Regular - Growth                   | UTI Mutual Fund   | Mid Cap         | Regular | 41728     |
++-------------------------------------------------------+-------------------+-----------------+---------+-----------+
+
+Query 2: Average NAV per month
+PASS
+Columns: year, month, average_nav
++------+-------+-------------+
+| year | month | average_nav |
++------+-------+-------------+
+| 2022 | 1     | 207.0614    |
+| 2022 | 2     | 207.7178    |
+| 2022 | 3     | 209.6926    |
+| 2022 | 4     | 211.8335    |
+| 2022 | 5     | 212.7315    |
+| 2022 | 6     | 213.8609    |
+| 2022 | 7     | 213.9561    |
+| 2022 | 8     | 215.684     |
+| 2022 | 9     | 218.4943    |
+| 2022 | 10    | 219.5296    |
+| 2022 | 11    | 223.4707    |
+| 2022 | 12    | 226.7606    |
+| 2023 | 1     | 230.6712    |
+| 2023 | 2     | 233.8477    |
+| 2023 | 3     | 238.0096    |
+| 2023 | 4     | 240.6133    |
+| 2023 | 5     | 241.8929    |
+| 2023 | 6     | 244.6055    |
+| 2023 | 7     | 245.7807    |
+| 2023 | 8     | 247.7346    |
+| 2023 | 9     | 251.8337    |
+| 2023 | 10    | 255.607     |
+| 2023 | 11    | 258.3525    |
+| 2023 | 12    | 262.0203    |
+| 2024 | 1     | 264.6206    |
+| 2024 | 2     | 266.3317    |
+| 2024 | 3     | 269.5978    |
+| 2024 | 4     | 271.3       |
+| 2024 | 5     | 273.4505    |
+| 2024 | 6     | 275.4655    |
+| 2024 | 7     | 279.0241    |
+| 2024 | 8     | 279.7361    |
+| 2024 | 9     | 281.017     |
+| 2024 | 10    | 282.1278    |
+| 2024 | 11    | 285.2436    |
+| 2024 | 12    | 285.2726    |
+| 2025 | 1     | 288.0384    |
+| 2025 | 2     | 291.7446    |
+| 2025 | 3     | 296.1581    |
+| 2025 | 4     | 299.413     |
+| 2025 | 5     | 303.9397    |
+| 2025 | 6     | 306.8799    |
+| 2025 | 7     | 309.7263    |
+| 2025 | 8     | 313.1804    |
+| 2025 | 9     | 316.132     |
+| 2025 | 10    | 321.45      |
+| 2025 | 11    | 325.6812    |
+| 2025 | 12    | 331.733     |
+| 2026 | 1     | 337.1175    |
+| 2026 | 2     | 342.0764    |
+| 2026 | 3     | 347.1875    |
+| 2026 | 4     | 355.0254    |
+| 2026 | 5     | 357.0392    |
++------+-------+-------------+
+
+Query 3: SIP year-over-year growth by month
+PASS
+Columns: year, month, sip_amount, previous_year_sip_amount, yoy_growth_pct
++------+-------+------------+--------------------------+----------------+
+| year | month | sip_amount | previous_year_sip_amount | yoy_growth_pct |
++------+-------+------------+--------------------------+----------------+
+| 2024 | 1     | 12635349   | NULL                     | NULL           |
+| 2024 | 2     | 12613376   | NULL                     | NULL           |
+| 2024 | 3     | 12088413   | NULL                     | NULL           |
+| 2024 | 4     | 13512385   | NULL                     | NULL           |
+| 2024 | 5     | 13218606   | NULL                     | NULL           |
+| 2024 | 6     | 13131150   | NULL                     | NULL           |
+| 2024 | 7     | 13513884   | NULL                     | NULL           |
+| 2024 | 8     | 12521433   | NULL                     | NULL           |
+| 2024 | 9     | 12288778   | NULL                     | NULL           |
+| 2024 | 10    | 12467875   | NULL                     | NULL           |
+| 2024 | 11    | 12321673   | NULL                     | NULL           |
+| 2024 | 12    | 12920130   | NULL                     | NULL           |
+| 2025 | 1     | 13082145   | 12635349                 | 3.54           |
+| 2025 | 2     | 11363922   | 12613376                 | -9.91          |
+| 2025 | 3     | 13449360   | 12088413                 | 11.26          |
+| 2025 | 4     | 12132001   | 13512385                 | -10.22         |
+| 2025 | 5     | 13973011   | 13218606                 | 5.71           |
++------+-------+------------+--------------------------+----------------+
+
+Query 4: Investor transactions by state
+PASS
+Columns: state, transaction_count, total_amount_inr, average_amount_inr
++----------------+-------------------+------------------+--------------------+
+| state          | transaction_count | total_amount_inr | average_amount_inr |
++----------------+-------------------+------------------+--------------------+
+| Punjab         | 2965              | 315780459        | 106502.68          |
+| Tamil Nadu     | 2806              | 315177237        | 112322.61          |
+| Madhya Pradesh | 2931              | 308312493        | 105190.21          |
+| Rajasthan      | 2577              | 298645822        | 115888.95          |
+| Gujarat        | 2780              | 298358940        | 107323.36          |
+| West Bengal    | 2748              | 297182514        | 108145.02          |
+| Telangana      | 2718              | 290219284        | 106776.78          |
+| Delhi          | 2677              | 289633404        | 108193.28          |
+| Uttar Pradesh  | 2695              | 285368873        | 105888.26          |
+| Haryana        | 2736              | 279634354        | 102205.54          |
+| Karnataka      | 2621              | 273753570        | 104446.23          |
+| Maharashtra    | 2524              | 269513480        | 106780.3           |
++----------------+-------------------+------------------+--------------------+
+
+Query 5: Funds with expense ratio below 1%
+PASS
+Columns: amfi_code, scheme_name, fund_house, category, plan, expense_ratio_pct
++-----------+------------------------------------------------------+--------------------------+----------------+---------+-------------------+
+| amfi_code | scheme_name                                          | fund_house               | category       | plan    | expense_ratio_pct |
++-----------+------------------------------------------------------+--------------------------+----------------+---------+-------------------+
+| 118636    | Nippon India Gilt Securities Fund - Regular - Growth | Nippon India MF          | Gilt           | Regular | 0.55              |
+| 100025    | HDFC Short Term Debt Fund - Regular - Growth         | HDFC Mutual Fund         | Short Duration | Regular | 0.56              |
+| 120844    | Kotak Liquid Fund - Regular - Growth                 | Kotak Mahindra MF        | Liquid         | Regular | 0.6               |
+| 119552    | SBI Bluechip Fund - Direct Plan - Growth             | SBI Mutual Fund          | Large Cap      | Direct  | 0.66              |
+| 118633    | Nippon India Large Cap Fund - Direct - Growth        | Nippon India MF          | Large Cap      | Direct  | 0.72              |
+| 119599    | SBI Small Cap Fund - Direct Plan - Growth            | SBI Mutual Fund          | Small Cap      | Direct  | 0.72              |
+| 120507    | ICICI Pru Liquid Fund - Regular - Growth             | ICICI Prudential MF      | Liquid         | Regular | 0.74              |
+| 119093    | Axis Bluechip Fund - Direct - Growth                 | Axis Mutual Fund         | Large Cap      | Direct  | 0.75              |
+| 119120    | SBI Magnum Gilt Fund - Regular Plan - Growth         | SBI Mutual Fund          | Gilt           | Regular | 0.77              |
+| 125498    | HDFC Mid-Cap Opportunities Fund - Direct - Growth    | HDFC Mutual Fund         | Mid Cap        | Direct  | 0.78              |
+| 101208    | ABSL Liquid Fund - Regular - Growth                  | Aditya Birla Sun Life MF | Liquid         | Regular | 0.79              |
+| 120504    | ICICI Pru Bluechip Fund - Direct - Growth            | ICICI Prudential MF      | Large Cap      | Direct  | 0.8               |
+| 118635    | Nippon India ETF Nifty 50 BeES                       | Nippon India MF          | Index/ETF      | Direct  | 0.89              |
+| 125497    | HDFC Top 100 Fund - Direct Plan - Growth             | HDFC Mutual Fund         | Large Cap      | Direct  | 0.92              |
++-----------+------------------------------------------------------+--------------------------+----------------+---------+-------------------+
+
+Query 6: Latest NAV for every fund
+PASS
+Columns: amfi_code, scheme_name, fund_house, latest_nav_date, latest_nav
++-----------+-------------------------------------------------------+--------------------------+-----------------+------------+
+| amfi_code | scheme_name                                           | fund_house               | latest_nav_date | latest_nav |
++-----------+-------------------------------------------------------+--------------------------+-----------------+------------+
+| 120844    | Kotak Liquid Fund - Regular - Growth                  | Kotak Mahindra MF        | 2026-05-29      | 4268.5497  |
+| 125497    | HDFC Top 100 Fund - Direct Plan - Growth              | HDFC Mutual Fund         | 2026-05-29      | 1204.9571  |
+| 101206    | ABSL Frontline Equity Fund - Regular - Growth         | Aditya Birla Sun Life MF | 2026-05-29      | 773.2939   |
+| 149322    | DSP Top 100 Equity Fund - Regular - Growth            | DSP Mutual Fund          | 2026-05-29      | 606.2349   |
+| 100016    | HDFC Top 100 Fund - Regular Plan - Growth             | HDFC Mutual Fund         | 2026-05-29      | 583.6113   |
+| 120841    | Kotak Bluechip Fund - Regular - Growth                | Kotak Mahindra MF        | 2026-05-29      | 482.127    |
+| 120505    | ICICI Pru Midcap Fund - Regular - Growth              | ICICI Prudential MF      | 2026-05-29      | 473.764    |
+| 101208    | ABSL Liquid Fund - Regular - Growth                   | Aditya Birla Sun Life MF | 2026-05-29      | 410.1021   |
+| 120506    | ICICI Pru Value Discovery Fund - Regular - Growth     | ICICI Prudential MF      | 2026-05-29      | 404.4207   |
+| 120507    | ICICI Pru Liquid Fund - Regular - Growth              | ICICI Prudential MF      | 2026-05-29      | 388.5939   |
+| 102887    | UTI Flexi Cap Fund - Regular - Growth                 | UTI Mutual Fund          | 2026-05-29      | 378.9657   |
+| 100033    | HDFC Mid-Cap Opportunities Fund - Regular - Growth    | HDFC Mutual Fund         | 2026-05-29      | 342.0072   |
+| 118635    | Nippon India ETF Nifty 50 BeES                        | Nippon India MF          | 2026-05-29      | 326.7508   |
+| 119598    | SBI Small Cap Fund - Regular Plan - Growth            | SBI Mutual Fund          | 2026-05-29      | 309.205    |
+| 149324    | DSP Small Cap Fund - Regular - Growth                 | DSP Mutual Fund          | 2026-05-29      | 279.7511   |
+| 149323    | DSP Midcap Fund - Regular - Growth                    | DSP Mutual Fund          | 2026-05-29      | 245.3651   |
+| 148567    | Mirae Asset Large Cap Fund - Regular - Growth         | Mirae Asset MF           | 2026-05-29      | 230.2708   |
+| 148568    | Mirae Asset Emerging Bluechip Fund - Regular - Growth | Mirae Asset MF           | 2026-05-29      | 205.451    |
+| 119094    | Axis Midcap Fund - Regular - Growth                   | Axis Mutual Fund         | 2026-05-29      | 203.8581   |
+| 125498    | HDFC Mid-Cap Opportunities Fund - Direct - Growth     | HDFC Mutual Fund         | 2026-05-29      | 188.3619   |
+| 102885    | UTI Nifty 50 Index Fund - Regular - Growth            | UTI Mutual Fund          | 2026-05-29      | 187.7797   |
+| 120843    | Kotak Flexicap Fund - Regular - Growth                | Kotak Mahindra MF        | 2026-05-29      | 163.2397   |
+| 120504    | ICICI Pru Bluechip Fund - Direct - Growth             | ICICI Prudential MF      | 2026-05-29      | 151.1311   |
+| 119551    | SBI Bluechip Fund - Regular Plan - Growth             | SBI Mutual Fund          | 2026-05-29      | 149.3216   |
+| 119552    | SBI Bluechip Fund - Direct Plan - Growth              | SBI Mutual Fund          | 2026-05-29      | 137.7323   |
+| 118634    | Nippon India Small Cap Fund - Regular - Growth        | Nippon India MF          | 2026-05-29      | 134.6683   |
+| 102886    | UTI Mid Cap Fund - Regular - Growth                   | UTI Mutual Fund          | 2026-05-29      | 125.564    |
+| 120503    | ICICI Pru Bluechip Fund - Regular - Growth            | ICICI Prudential MF      | 2026-05-29      | 118.1496   |
+| 118632    | Nippon India Large Cap Fund - Regular - Growth        | Nippon India MF          | 2026-05-29      | 110.5554   |
+| 119599    | SBI Small Cap Fund - Direct Plan - Growth             | SBI Mutual Fund          | 2026-05-29      | 105.4849   |
+| 148569    | Mirae Asset Tax Saver Fund - Regular - Growth         | Mirae Asset MF           | 2026-05-29      | 97.7435    |
+| 118633    | Nippon India Large Cap Fund - Direct - Growth         | Nippon India MF          | 2026-05-29      | 91.601     |
+| 120842    | Kotak Emerging Equity Fund - Regular - Growth         | Kotak Mahindra MF        | 2026-05-29      | 82.6457    |
+| 119093    | Axis Bluechip Fund - Direct - Growth                  | Axis Mutual Fund         | 2026-05-29      | 58.4203    |
+| 119095    | Axis Small Cap Fund - Regular - Growth                | Axis Mutual Fund         | 2026-05-29      | 56.1319    |
+| 119120    | SBI Magnum Gilt Fund - Regular Plan - Growth          | SBI Mutual Fund          | 2026-05-29      | 54.2038    |
+| 101207    | ABSL Small Cap Fund - Regular - Growth                | Aditya Birla Sun Life MF | 2026-05-29      | 53.9836    |
+| 119092    | Axis Bluechip Fund - Regular - Growth                 | Axis Mutual Fund         | 2026-05-29      | 50.8387    |
+| 118636    | Nippon India Gilt Securities Fund - Regular - Growth  | Nippon India MF          | 2026-05-29      | 37.8243    |
+| 100025    | HDFC Short Term Debt Fund - Regular - Growth          | HDFC Mutual Fund         | 2026-05-29      | 31.8843    |
++-----------+-------------------------------------------------------+--------------------------+-----------------+------------+
+
+Query 7: Top 10 funds by one-year return
+PASS
+Columns: amfi_code, scheme_name, fund_house, category, plan, return_1yr_pct
++-----------+---------------------------------------------------+--------------------------+-----------+---------+----------------+
+| amfi_code | scheme_name                                       | fund_house               | category  | plan    | return_1yr_pct |
++-----------+---------------------------------------------------+--------------------------+-----------+---------+----------------+
+| 101207    | ABSL Small Cap Fund - Regular - Growth            | Aditya Birla Sun Life MF | Small Cap | Regular | 24.93          |
+| 119598    | SBI Small Cap Fund - Regular Plan - Growth        | SBI Mutual Fund          | Small Cap | Regular | 24.56          |
+| 119095    | Axis Small Cap Fund - Regular - Growth            | Axis Mutual Fund         | Small Cap | Regular | 21.97          |
+| 118634    | Nippon India Small Cap Fund - Regular - Growth    | Nippon India MF          | Small Cap | Regular | 21.3           |
+| 119599    | SBI Small Cap Fund - Direct Plan - Growth         | SBI Mutual Fund          | Small Cap | Direct  | 20.59          |
+| 149324    | DSP Small Cap Fund - Regular - Growth             | DSP Mutual Fund          | Small Cap | Regular | 20.2           |
+| 125498    | HDFC Mid-Cap Opportunities Fund - Direct - Growth | HDFC Mutual Fund         | Mid Cap   | Direct  | 19.98          |
+| 102887    | UTI Flexi Cap Fund - Regular - Growth             | UTI Mutual Fund          | Flexi Cap | Regular | 17.43          |
+| 120842    | Kotak Emerging Equity Fund - Regular - Growth     | Kotak Mahindra MF        | Mid Cap   | Regular | 17.12          |
+| 120506    | ICICI Pru Value Discovery Fund - Regular - Growth | ICICI Prudential MF      | Value     | Regular | 16.67          |
++-----------+---------------------------------------------------+--------------------------+-----------+---------+----------------+
+
+Query 8: Performance summary by fund category
+PASS
+Columns: category, fund_count, average_1yr_return_pct, average_3yr_return_pct, average_expense_ratio_pct, average_scheme_aum_crore
++-----------------+------------+------------------------+------------------------+---------------------------+--------------------------+
+| category        | fund_count | average_1yr_return_pct | average_3yr_return_pct | average_expense_ratio_pct | average_scheme_aum_crore |
++-----------------+------------+------------------------+------------------------+---------------------------+--------------------------+
+| Small Cap       | 6          | 22.26                  | 21.69                  | 1.35                      | 32872.0                  |
+| Value           | 1          | 16.67                  | 14.76                  | 1.41                      | 2571.0                   |
+| Flexi Cap       | 2          | 16.59                  | 15.5                   | 1.55                      | 26462.0                  |
+| Mid Cap         | 7          | 15.98                  | 16.59                  | 1.37                      | 28426.29                 |
+| Large & Mid Cap | 1          | 14.91                  | 14.56                  | 1.52                      | 49046.0                  |
+| Index           | 1          | 13.76                  | 12.1                   | 1.57                      | 7350.0                   |
+| Large Cap       | 14         | 13.72                  | 12.99                  | 1.26                      | 23176.14                 |
+| ELSS            | 1          | 11.16                  | 13.58                  | 1.6                       | 2989.0                   |
+| Index/ETF       | 1          | 10.14                  | 11.77                  | 0.89                      | 20284.0                  |
+| Short Duration  | 1          | 6.83                   | 7.37                   | 0.56                      | 27953.0                  |
+| Liquid          | 3          | 6.44                   | 6.33                   | 0.71                      | 35244.67                 |
+| Gilt            | 2          | 5.77                   | 5.69                   | 0.66                      | 27065.5                  |
++-----------------+------------+------------------------+------------------------+---------------------------+--------------------------+
+
+Query 9: Transaction count and amount by transaction type
+PASS
+Columns: transaction_type, transaction_count, total_amount_inr, average_amount_inr
++------------------+-------------------+------------------+--------------------+
+| transaction_type | transaction_count | total_amount_inr | average_amount_inr |
++------------------+-------------------+------------------+--------------------+
+| Lumpsum          | 8095              | 2059821448       | 254456.02          |
+| Redemption       | 4967              | 1244525491       | 250558.79          |
+| SIP              | 19716             | 217233491        | 11018.13           |
++------------------+-------------------+------------------+--------------------+
+
+Query 10: Investor distribution by city tier and age group
+PASS
+Columns: city_tier, age_group, investor_transaction_count, unique_investor_count, total_amount_inr
++-----------+-----------+----------------------------+-----------------------+------------------+
+| city_tier | age_group | investor_transaction_count | unique_investor_count | total_amount_inr |
++-----------+-----------+----------------------------+-----------------------+------------------+
+| B30       | 18-25     | 1872                       | 269                   | 199925312        |
+| B30       | 26-35     | 4566                       | 686                   | 496022396        |
+| B30       | 36-45     | 2588                       | 391                   | 291473278        |
+| B30       | 46-55     | 1179                       | 187                   | 126999864        |
+| B30       | 56+       | 854                        | 132                   | 87904790         |
+| T30       | 18-25     | 3044                       | 484                   | 331714080        |
+| T30       | 26-35     | 8897                       | 1347                  | 955577822        |
+| T30       | 36-45     | 5558                       | 846                   | 580174250        |
+| T30       | 46-55     | 2600                       | 402                   | 278406605        |
+| T30       | 56+       | 1620                       | 256                   | 173382033        |
++-----------+-----------+----------------------------+-----------------------+------------------+
+
+SUMMARY: 10 passed, 0 failed

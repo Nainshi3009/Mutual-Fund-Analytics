@@ -1,0 +1,419 @@
+Day 2 Data Cleaning Report
+===========================
+Source files are read from data/raw/ and are never modified.
+
+NAV History
+  Original row count: 46000
+  Cleaned row count: 46000
+  Duplicate records removed: 0
+  Invalid records: 0
+  Invalid/NaN dates: 0
+  Invalid or missing NAV values: 0
+  Missing values after cleaning conversion: 0 total missing cells
+  Invalid NAV records: None
+  Missing values in saved cleaned data: 0 total missing cells
+  Saved row count: 46000
+  Saved to: data\processed\nav_history_cleaned.csv
+
+Investor Transactions
+  Original row count: 32778
+  Cleaned row count: 32778
+  Duplicate records removed: 0
+  Invalid records: 0
+  Invalid/NaN transaction dates: 0
+  Invalid, missing, or non-positive amount_inr: 0
+  Invalid or missing transaction_type: 0
+  Invalid or missing kyc_status: 0
+  Missing values after cleaning conversion: 0 total missing cells
+  Invalid transaction records: None
+  Missing values in saved cleaned data: 0 total missing cells
+  Saved row count: 32778
+  Saved to: data\processed\investor_transactions_cleaned.csv
+
+Scheme Performance
+  Original row count: 40
+  Cleaned row count: 40
+  Duplicate records removed: 0
+  Invalid/missing numeric records: 0
+  Expense ratio records outside 0.1-2.5: 0
+  Morningstar rating records outside 1-5: 0
+  Potential anomaly records: 0
+  Missing or invalid numeric values by column:
+    amfi_code: 0
+    return_1yr_pct: 0
+    return_3yr_pct: 0
+    return_5yr_pct: 0
+    benchmark_3yr_pct: 0
+    alpha: 0
+    beta: 0
+    sharpe_ratio: 0
+    sortino_ratio: 0
+    std_dev_ann_pct: 0
+    max_drawdown_pct: 0
+    aum_crore: 0
+    expense_ratio_pct: 0
+    morningstar_rating: 0
+  Missing values after numeric conversion: 0 total missing cells
+  Validation/anomaly issues: None
+  Missing values in saved cleaned data: 0 total missing cells
+  Saved row count: 40
+  Saved to: data\processed\scheme_performance_cleaned.csv
+
+Cleaning completed.
+
+
+Industry Folio Count - Focused Audit
+====================================
+Source: data/raw/06_industry_folio_count.csv
+Audit: READ-ONLY; no original values or CSV files were modified.
+
+The audit report identified 3 rows as mismatches using its component-sum
+threshold. Decimal-safe calculations for those rows are:
+
+  2024-12
+    total_folios_crore: 22.89
+    equity_folios_crore: 16.02
+    debt_folios_crore: 3.20
+    hybrid_folios_crore: 1.37
+    others_folios_crore: 2.29
+    Component sum: 22.88
+    Difference: 22.88 - 22.89 = -0.01 crore
+
+  2025-03
+    total_folios_crore: 23.45
+    equity_folios_crore: 16.42
+    debt_folios_crore: 3.28
+    hybrid_folios_crore: 1.41
+    others_folios_crore: 2.35
+    Component sum: 23.46
+    Difference: 23.46 - 23.45 = +0.01 crore
+
+  2025-04
+    total_folios_crore: 23.89
+    equity_folios_crore: 16.72
+    debt_folios_crore: 3.34
+    hybrid_folios_crore: 1.43
+    others_folios_crore: 2.39
+    Component sum: 23.88
+    Difference: 23.88 - 23.89 = -0.01 crore
+
+Rounding assessment:
+  All three differences are exactly 0.01 crore. The component values and
+  reported totals have only two decimal places, so these differences can be
+  explained by rounding or independently reported aggregate totals. There is
+  no evidence that either the component values or the reported totals are
+  invalid.
+
+Recommended action:
+  Preserve total_folios_crore exactly as reported and do not recalculate it.
+  Preserve all component values exactly as reported. Flag these three rows for
+  review if a source with greater precision or an authoritative reconciliation
+  becomes available.
+
+Cleaned-file decision:
+  No correction is sufficiently justified to create
+  data/processed/industry_folio_count_cleaned.csv. The source values remain
+  unmodified and the exceptions are documented here.
+
+Additional audit note:
+  A decimal-safe scan of all 21 source rows also found several additional
+  exact differences of 0.01 crore that are not above the audit report's
+  >0.01 float threshold. These are likewise consistent with rounding. No
+  value was changed or inferred.
+
+
+Fund Master
+===========
+Source:
+  data/raw/01_fund_master.csv
+Cleaned output:
+  data/processed/fund_master_cleaned.csv
+
+Cleaning steps:
+  1. Read the original CSV with 15 columns.
+  2. Trim leading and trailing whitespace in text columns.
+  3. Validated AMFI codes as unique, non-null, and positive integers.
+  4. Validated launch_date using exact YYYY-MM-DD format.
+  5. Checked financial and minimum-investment numeric columns for missing,
+     non-numeric, and negative values.
+  6. Preserved valid financial values and source precision.
+  7. Did not fill or invent missing values.
+
+Row-count and validation results:
+  Original row count: 40
+  Cleaned row count: 40
+  Duplicate complete rows: 0
+  Duplicate AMFI codes: 0
+  Null AMFI codes: 0
+  Invalid launch_date values: 0
+  Launch-date range: 1996-09-11 to 2015-12-28
+  Missing values in cleaned output: 0
+  Text values with leading or trailing whitespace changed: 0
+  Negative or invalid expense_ratio_pct values: 0
+  Negative or invalid exit_load_pct values: 0
+  Negative or invalid min_sip_amount values: 0
+  Negative or invalid min_lumpsum_amount values: 0
+
+An exit_load_pct value of 0.0 was preserved because zero is valid and
+does not indicate a missing or invalid value.
+
+
+AUM by Fund House
+=================
+Source:
+  data/raw/03_aum_by_fund_house.csv
+Cleaned output:
+  data/processed/aum_by_fund_house_cleaned.csv
+
+Cleaning steps:
+  1. Read the original CSV with 5 columns.
+  2. Trim leading and trailing whitespace in text fields.
+  3. Validated missing values across all columns.
+  4. Checked duplicate complete rows and the composite key (date, fund_house).
+  5. Validated date values using exact YYYY-MM-DD format.
+  6. Checked aum_lakh_crore, aum_crore, and num_schemes for missing,
+     non-numeric, and negative values.
+  7. Verified the observed unit relationship across every source row.
+  8. Preserved source values and precision; no AUM value was recalculated.
+  9. Did not fill or invent missing values.
+
+Row-count and validation results:
+  Original row count: 90
+  Cleaned row count: 90
+  Duplicate complete rows: 0
+  Duplicate (date, fund_house) composite keys: 0
+  Missing values in cleaned output: 0
+  Invalid date values: 0
+  Date range: 2022-03-31 to 2025-12-31
+  Text values with leading or trailing whitespace changed: 0
+  Missing or negative aum_lakh_crore values: 0
+  Missing or negative aum_crore values: 0
+  Missing or negative num_schemes values: 0
+
+Unit relationship:
+  Observed relationship across all 90 rows:
+    aum_crore = aum_lakh_crore * 100000
+  Unit mismatches: 0
+  The conversion factor was derived from the observed source values:
+  6.05 lakh crore consistently corresponds to 605000 crore, and the
+  same exact ratio was confirmed for every row.
+
+AUM values were not recalculated or replaced. Both source columns remain
+unchanged in the cleaned copy.
+
+
+Monthly SIP Inflows
+===================
+Source:
+  data/raw/04_monthly_sip_inflows.csv
+Cleaned output:
+  data/processed/monthly_sip_inflows_cleaned.csv
+
+Cleaning steps:
+  1. Inspected all 6 columns and inferred pandas data types.
+  2. Trimmed leading and trailing whitespace in text fields.
+  3. Validated missing values, complete duplicate rows, and duplicate month keys.
+  4. Validated month values using exact YYYY-MM format.
+  5. Checked chronological order and continuity from 2022-01 through 2025-12.
+  6. Checked numeric columns for missing, non-numeric, and negative values.
+  7. Investigated missing yoy_growth_pct values.
+  8. Preserved all SIP inflow, active-account, new-account, and SIP-AUM values.
+  9. Did not replace missing YoY values with zero or calculate new values.
+
+Column types observed:
+  month: object
+  sip_inflow_crore: int64
+  active_sip_accounts_crore: float64
+  new_sip_accounts_lakh: float64
+  sip_aum_lakh_crore: float64
+  yoy_growth_pct: float64
+
+Row-count and validation results:
+  Original row count: 48
+  Cleaned row count: 48
+  Duplicate complete rows: 0
+  Duplicate month keys: 0
+  Invalid month formats: 0
+  Chronological order: Valid
+  Month continuity: 48 continuous monthly values from 2022-01 to 2025-12
+  Missing values in cleaned output:
+    month: 0
+    sip_inflow_crore: 0
+    active_sip_accounts_crore: 0
+    new_sip_accounts_lakh: 0
+    sip_aum_lakh_crore: 0
+    yoy_growth_pct: 12
+  Negative or invalid numeric values: 0
+  Text values with leading or trailing whitespace changed: 0
+
+YoY growth assessment:
+  The 12 missing yoy_growth_pct values are January through December 2022.
+  Each month has no available prior-year month in the source; the prior-year
+  month is in 2021, outside the 2022-2025 source data range.
+  Therefore, the missing values represent unavailable first-year comparisons,
+  not measured zero growth.
+
+The blank yoy_growth_pct values were preserved as missing. Original financial
+values and their source precision were not changed.
+
+
+Category Inflows
+================
+Source:
+  data/raw/05_category_inflows.csv
+Cleaned output:
+  data/processed/category_inflows_cleaned.csv
+
+Cleaning steps:
+  1. Inspected all 3 columns and inferred pandas data types.
+  2. Trimmed leading and trailing whitespace in month and category text fields.
+  3. Validated missing values and complete duplicate rows.
+  4. Validated uniqueness of the composite key (month, category).
+  5. Validated month values using exact YYYY-MM format and date parsing.
+  6. Checked net_inflow_crore for missing, non-numeric, and invalid values.
+  7. Preserved negative net inflows as possible valid investor outflows.
+  8. Preserved all financial values and source precision without recalculation.
+
+Column types observed:
+  month: object
+  category: object
+  net_inflow_crore: float64
+
+Row-count and validation results:
+  Original shape: 144 rows x 3 columns
+  Cleaned shape: 144 rows x 3 columns
+  Duplicate complete rows: 0
+  Duplicate (month, category) composite keys: 0
+  Missing values: 0
+  Invalid or non-numeric net_inflow_crore values: 0
+  Invalid month formats or dates: 0
+  Month range: 2024-04 to 2025-03
+  Text values with leading or trailing whitespace changed: 0
+  Negative net inflows found: 0
+  Negative net inflows deleted: 0
+
+No negative inflows were present in this source. If negative values occur in
+future source updates, they will be preserved because negative net inflows
+can represent investor outflows rather than invalid financial data.
+
+
+Portfolio Holdings
+==================
+Source:
+  data/raw/09_portfolio_holdings.csv
+Fund-master reference:
+  data/raw/01_fund_master.csv
+Cleaned output:
+  data/processed/portfolio_holdings_cleaned.csv
+
+Cleaning steps:
+  1. Inspected all 8 columns and inferred pandas data types.
+  2. Trimmed leading and trailing whitespace in text fields.
+  3. Validated missing values and complete duplicate rows.
+  4. Validated the likely composite key
+     (amfi_code, stock_symbol, portfolio_date).
+  5. Compared every holding AMFI code with the fund master.
+  6. Validated portfolio_date using exact YYYY-MM-DD format.
+  7. Checked weight_pct, market_value_cr, and current_price_inr for missing,
+     non-numeric, and negative values.
+  8. Calculated weight totals grouped by amfi_code and portfolio_date.
+  9. Preserved all holdings and financial values without normalization or
+     recalculation.
+
+Column types observed:
+  amfi_code: int64
+  stock_symbol: object
+  stock_name: object
+  sector: object
+  weight_pct: float64
+  market_value_cr: float64
+  current_price_inr: float64
+  portfolio_date: object
+
+Row-count and validation results:
+  Original shape: 322 rows x 8 columns
+  Cleaned shape: 322 rows x 8 columns
+  Duplicate complete rows: 0
+  Duplicate (amfi_code, stock_symbol, portfolio_date) keys: 0
+  Missing values: 0
+  AMFI codes absent from fund master: 0
+  Invalid portfolio_date values: 0
+  Portfolio date range: 2025-12-31 to 2025-12-31
+  Negative weight_pct values: 0
+  Missing or negative market_value_cr values: 0
+  Missing or negative current_price_inr values: 0
+  Text values with leading or trailing whitespace changed: 0
+
+Weight total findings:
+  34 portfolio groups were found, one group for each AMFI code on the portfolio
+  date. Grouped weight totals ranged from approximately 99.98% to 100.02%.
+  No portfolio group was below 95% or above 105%.
+  Unusual portfolio weight groups for review: 0
+
+No holding was deleted and no weight was normalized or adjusted. All valid
+source values and financial precision were preserved.
+
+
+Benchmark Indices
+=================
+Source:
+  data/raw/10_benchmark_indices.csv
+Cleaned output:
+  data/processed/benchmark_indices_cleaned.csv
+
+Cleaning steps:
+  1. Inspected all 3 columns and inferred pandas data types.
+  2. Trimmed leading and trailing whitespace in text fields.
+  3. Validated missing values and complete duplicate rows.
+  4. Validated the composite key (date, index_name).
+  5. Validated date values using exact YYYY-MM-DD format.
+  6. Checked chronological order separately for each index name.
+  7. Checked close_value for missing, non-numeric, zero, and negative values.
+  8. Used a per-index IQR check only to identify values for review.
+  9. Preserved all index values and source precision without recalculation.
+
+Column types observed:
+  date: object
+  index_name: object
+  close_value: float64
+
+Row-count and validation results:
+  Original shape: 8050 rows x 3 columns
+  Cleaned shape: 8050 rows x 3 columns
+  Duplicate complete rows: 0
+  Duplicate (date, index_name) composite keys: 0
+  Missing values: 0
+  Invalid date formats: 0
+  Invalid dates: 0
+  Date range: 2022-01-03 to 2026-05-29
+  Chronological order within each index: Valid
+  Missing close_value values: 0
+  Non-numeric close_value values: 0
+  Zero close_value values: 0
+  Negative close_value values: 0
+  Text values with leading or trailing whitespace changed: 0
+
+Index coverage:
+  NIFTY50: 1150 rows
+  NIFTY100: 1150 rows
+  NIFTY_MIDCAP150: 1150 rows
+  BSE_SMALLCAP: 1150 rows
+  NIFTY500: 1150 rows
+  CRISIL_LIQUID: 1150 rows
+  CRISIL_GILT: 1150 rows
+
+Unusual-value findings:
+  A per-index IQR review identified 8 values for BSE_SMALLCAP, all near the
+  end of the source date range:
+    2026-05-20: 76755.97
+    2026-05-21: 78542.05
+    2026-05-22: 77776.16
+    2026-05-25: 79075.39
+    2026-05-26: 78483.70
+    2026-05-27: 77524.06
+    2026-05-28: 76951.24
+    2026-05-29: 78367.62
+
+These values are positive and are consistent with the later portion of the
+series. They were flagged only for review and were not deleted, capped,
+recalculated, or replaced.
